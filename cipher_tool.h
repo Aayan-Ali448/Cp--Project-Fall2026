@@ -1,9 +1,16 @@
 #ifndef CIPHER_TOOL_H
 #define CIPHER_TOOL_H
-
 #include <iostream>
 #include <cstring>
 #include <cctype>
 #include <iomanip>
-
 using namespace std;
+const int MAX_TEXT = 1000;
+const int MAX_RECORDS = 50;
+const int ALPHA_SIZE = 26;
+struct CipherRecord {
+char title[50];
+char cipherType[30];
+char inputText[MAX_TEXT];
+char outputText[MAX_TEXT];
+char key[100]; };
