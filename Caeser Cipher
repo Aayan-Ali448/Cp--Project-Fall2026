@@ -1,0 +1,20 @@
+void caesarCipher(const char* input, char* output, int shift, bool encrypt) {
+    const char* inPtr = input;
+    char* outPtr = output;
+    int actualShift = encrypt ? mod26(shift) : mod26(-shift);
+
+    while (*inPtr != '\0') {
+        if (isupper((unsigned char)*inPtr)) {
+            *outPtr = (char)('A' + mod26((*inPtr - 'A') + actualShift));
+        }
+        else if (islower((unsigned char)*inPtr)) {
+            *outPtr = (char)('a' + mod26((*inPtr - 'a') + actualShift));
+        }
+        else {
+            *outPtr = *inPtr;
+        }
+        inPtr++;
+        outPtr++;
+    }
+    *outPtr = '\0';
+}
