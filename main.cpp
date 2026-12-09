@@ -21,3 +21,32 @@ void inputLine(const char* prompt, char* buffer, int size) {
 void clearInput() {
     cin.ignore(10000, '\n');
 }
+
+void addRecord(CipherRecord* records, int* count, const CipherRecord* newRecord) {
+    if (*count >= MAX_RECORDS) {
+        cout << "Record storage is full. Cannot save more records.\n";
+        return;
+    }
+    records[*count] = *newRecord;
+    (*count)++;
+    cout << "Record saved in memory. Total records: " << *count << "\n";
+}
+
+void viewRecords(const CipherRecord* records, int count) {
+    if (count == 0) {
+        cout << "No records available.\n";
+        return;
+    }
+
+    cout << "\n=============== STORED RECORDS ===============\n";
+    for (int i = 0; i < count; i++) {
+        const CipherRecord* r = &records[i];
+        cout << "Record #" << (i + 1) << "\n";
+        cout << "  Title : " << r->title << "\n";
+        cout << "  Type  : " << r->cipherType << "\n";
+        cout << "  Key   : " << r->key << "\n";
+        cout << "  Input : " << r->inputText << "\n";
+        cout << "  Output: " << r->outputText << "\n";
+        cout << "----------------------------------------------\n";
+    }
+}
