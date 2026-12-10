@@ -1,0 +1,51 @@
+void frequencyAnalysis(const char* text, int* freqArray) {
+    for (int i = 0; i < ALPHA_SIZE; i++) {
+        *(freqArray + i) = 0;
+    }
+
+    const char* ptr = text;
+    while (*ptr != '\0') {
+        int index = alphabetIndex(*ptr);
+        if (index != -1) {
+            *(freqArray + index) = *(freqArray + index) + 1;
+        }
+        ptr++;
+    }
+}
+
+void displayFrequency(const int* freqArray, int totalLetters) {
+    cout << "\n--------- Character Frequency Table ---------\n";
+    cout << left << setw(8) << "Letter" << setw(10) << "Count" << "Percentage\n";
+    cout << "---------------------------------------------\n";
+
+    for (int i = 0; i < ALPHA_SIZE; i++) {
+        int count = *(freqArray + i);
+        if (count > 0) {
+            double percent = (count * 100.0) / totalLetters;
+            cout << left << setw(8) << (char)('A' + i)
+                 << setw(10) << count
+                 << fixed << setprecision(2) << percent << "%\n";
+        }
+    }
+    cout << "---------------------------------------------\n";
+    cout << "Total letters: " << totalLetters << "\n";
+}
+
+void displayBar(const int* freqArray, int) {
+    cout << "\n------------- Frequency Bar Chart -------------\n";
+    int maxCount = 0;
+    for (int i = 0; i < ALPHA_SIZE; i++) {
+        if (*(freqArray + i) > maxCount) maxCount = *(freqArray + i);
+    }
+    if (maxCount == 0) return;
+
+    for (int i = 0; i < ALPHA_SIZE; i++) {
+        int count = *(freqArray + i);
+        if (count == 0) continue;
+        cout << (char)('A' + i) << " | ";
+        int barLen = (count * 40) / maxCount;
+        for (int b = 0; b < barLen; b++) cout << '#';
+        cout << " (" << count << ")\n";
+    }
+    cout << "----------------------------------------------\n";
+}
