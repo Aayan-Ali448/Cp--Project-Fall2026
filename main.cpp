@@ -50,3 +50,28 @@ void viewRecords(const CipherRecord* records, int count) {
         cout << "----------------------------------------------\n";
     }
 }
+
+        else if (choice == 3) {
+            CipherRecord rec;
+
+            inputLine("Enter title for this record: ", rec.title, 50);
+            inputLine("Enter plain text: ", rec.inputText, MAX_TEXT);
+            inputLine("Enter keyword (letters only): ", rec.key, 100);
+            strcpy(rec.cipherType, "Vigenere Encrypt");
+
+            bool hasLetter = false;
+            for (int i = 0; rec.key[i] != '\0'; i++) {
+                if (isalpha((unsigned char)rec.key[i])) {
+                    hasLetter = true;
+                    break;
+                }
+            }
+            if (!hasLetter) {
+                cout << "Invalid key. Keyword must contain letters.\n";
+                continue;
+            }
+
+            vigenereCipher(rec.inputText, rec.outputText, rec.key, true);
+            cout << "\nEncrypted Text: " << rec.outputText << "\n";
+            addRecord(records, &recordCount, &rec);
+        }
