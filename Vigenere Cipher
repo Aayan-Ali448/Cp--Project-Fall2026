@@ -1,0 +1,40 @@
+void vigenereCipher(const char* input, char* output, const char* key, bool encrypt) {
+    const char* inPtr = input;
+    char* outPtr = output;
+    const char* keyPtr = key;
+    const char* keyStart = key;
+
+    while (*keyStart != '\0' && !isalpha((unsigned char)*keyStart)) {
+        keyStart++;
+    }
+    if (*keyStart == '\0') {
+        strcpy(output, input);
+        return;
+    }
+    keyPtr = keyStart;
+
+    while (*inPtr != '\0') {
+        if (isalpha((unsigned char)*inPtr)) {
+            int keyIndex = alphabetIndex(*keyPtr);
+            int shift = encrypt ? keyIndex : -keyIndex;
+
+            if (isupper((unsigned char)*inPtr)) {
+                *outPtr = (char)('A' + mod26((*inPtr - 'A') + shift));
+            } else {
+                *outPtr = (char)('a' + mod26((*inPtr - 'a') + shift));
+            }
+
+            keyPtr++;
+            if (*keyPtr == '\0') keyPtr = keyStart;
+            while (*keyPtr != '\0' && !isalpha((unsigned char)*keyPtr)) {
+                keyPtr++;
+                if (*keyPtr == '\0') keyPtr = keyStart;
+            }
+        } else {
+            *outPtr = *inPtr;
+        }
+        inPtr++;
+        outPtr++;
+    }
+    *outPtr = '\0';
+}
