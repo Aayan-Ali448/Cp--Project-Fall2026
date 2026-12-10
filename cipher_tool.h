@@ -24,3 +24,10 @@ void vigenereCipher(const char* input, char* output, const char* key, bool encry
 void frequencyAnalysis(const char* text, int* freqArray);
 void displayFrequency(const int* freqArray, int totalLetters);
 void displayBar(const int* freqArray, int totalLetters);
+void addRecord(CipherRecord* records, int* count, const CipherRecord* newRecord);
+void viewRecords(const CipherRecord* records, int count);
+
+int mod26(int value);
+void clearInput();
+
+#endif
