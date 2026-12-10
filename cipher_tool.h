@@ -18,3 +18,9 @@ void showMenu();
 void inputLine(const char* prompt, char* buffer, int size);
 void toUpperCopy(const char* source, char* destination, int size);
 int alphabetIndex(char c);
+void caesarCipher(const char* input, char* output, int shift, bool encrypt);
+void vigenereCipher(const char* input, char* output, const char* key, bool encrypt);
+
+void frequencyAnalysis(const char* text, int* freqArray);
+void displayFrequency(const int* freqArray, int totalLetters);
+void displayBar(const int* freqArray, int totalLetters);
