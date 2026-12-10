@@ -14,3 +14,7 @@ char cipherType[30];
 char inputText[MAX_TEXT];
 char outputText[MAX_TEXT];
 char key[100]; };
+void showMenu();
+void inputLine(const char* prompt, char* buffer, int size);
+void toUpperCopy(const char* source, char* destination, int size);
+int alphabetIndex(char c);
