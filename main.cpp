@@ -144,5 +144,38 @@ int main() {
             cout << "\nEncrypted Text: " << rec.outputText << "\n";
             addRecord(records, &recordCount, &rec);
         }
+        else if (choice == 4) {
+            char text[MAX_TEXT];
+            int freq[ALPHA_SIZE];
 
+            inputLine("Enter text for frequency analysis: ", text, MAX_TEXT);
+            frequencyAnalysis(text, freq);
+
+            int totalLetters = 0;
+            for (int i = 0; i < ALPHA_SIZE; i++) {
+                totalLetters += freq[i];
+            }
+
+            if (totalLetters == 0) {
+                cout << "No alphabet letters found in the text.\n";
+            }
+            else {
+                displayFrequency(freq, totalLetters);
+                displayBar(freq, totalLetters);
+            }
+        }
+        else if (choice == 5) {
+            viewRecords(records, recordCount);
+        }
+        else if (choice == 0) {
+            cout << "Exiting program. Goodbye!\n";
+        }
+        else {
+            cout << "Invalid choice. Please select a valid option.\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
 
