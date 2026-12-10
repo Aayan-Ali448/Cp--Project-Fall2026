@@ -51,6 +51,75 @@ void viewRecords(const CipherRecord* records, int count) {
     }
 }
 
+int main() {
+    CipherRecord records[MAX_RECORDS];
+    int recordCount = 0;
+    int choice = 0;
+
+    cout << "==============================================\n";
+    cout << "   INTERACTIVE TEXT CIPHER & CRYPTANALYSIS TOOL\n";
+    cout << "==============================================\n";
+    cout << "A simple C++ tool for encryption, decryption,\n";
+    cout << "and character frequency analysis.\n";
+
+    do {
+        showMenu();
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            clearInput();
+            cout << "Invalid input. Please enter a number.\n";
+            continue;
+        }
+        clearInput();
+
+        if (choice == 1 || choice == 2) {
+            CipherRecord rec;
+            bool encrypt = (choice == 1);
+
+            if (encrypt) {
+                inputLine("Enter title for this record: ", rec.title, 50);
+                strcpy(rec.cipherType, "Caesar");
+                inputLine("Enter plain text: ", rec.inputText, MAX_TEXT);
+                int shift;
+                cout << "Enter shift key (1-25): ";
+
+                if (!(cin >> shift)) {
+                    clearInput();
+                    cout << "Invalid shift. Returning to menu.\n";
+                    continue;
+                }
+                clearInput();
+                shift = mod26(shift);
+                if (shift == 0) shift = 1;
+                snprintf(rec.key, sizeof(rec.key), "%d", shift);
+                caesarCipher(rec.inputText, rec.outputText, shift, true);
+                strcpy(rec.cipherType, "Caesar Encrypt");
+                cout << "\nEncrypted Text: " << rec.outputText << "\n";
+                addRecord(records, &recordCount, &rec);
+            }
+            else {
+                inputLine("Enter title for this record: ", rec.title, 50);
+                inputLine("Enter cipher text: ", rec.inputText, MAX_TEXT);
+                int shift;
+                cout << "Enter shift key (1-25): ";
+
+                if (!(cin >> shift)) {
+                    clearInput();
+                    cout << "Invalid shift. Returning to menu.\n";
+                    continue;
+                }
+                clearInput();
+                shift = mod26(shift);
+                if (shift == 0) shift = 1;
+                snprintf(rec.key, sizeof(rec.key), "%d", shift);
+                caesarCipher(rec.inputText, rec.outputText, shift, false);
+                strcpy(rec.cipherType, "Caesar Decrypt");
+                cout << "\nDecrypted Text: " << rec.outputText << "\n";
+                addRecord(records, &recordCount, &rec);
+            }
+        }
+
         else if (choice == 3) {
             CipherRecord rec;
 
@@ -75,3 +144,5 @@ void viewRecords(const CipherRecord* records, int count) {
             cout << "\nEncrypted Text: " << rec.outputText << "\n";
             addRecord(records, &recordCount, &rec);
         }
+
+
