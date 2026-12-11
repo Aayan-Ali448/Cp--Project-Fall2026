@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <cstring>
 #include <cctype>
@@ -55,6 +56,7 @@ int main() {
             choice = -1;
             continue;
         }
+
         clearInput();
 
         if (choice == 1 || choice == 2) {
@@ -64,49 +66,64 @@ int main() {
             inputLine("Enter title for this record: ", rec.title, 50);
 
             if (encrypt) {
-                strcpy(rec.cipherType, "Caesar Encrypt");
+                strcpy_s(rec.cipherType, sizeof(rec.cipherType),
+                    "Caesar Encrypt");
+
                 inputLine("Enter plain text: ", rec.inputText, MAX_TEXT);
-            } else {
-                strcpy(rec.cipherType, "Caesar Decrypt");
+            }
+            else {
+                strcpy_s(rec.cipherType, sizeof(rec.cipherType),
+                    "Caesar Decrypt");
+
                 inputLine("Enter cipher text: ", rec.inputText, MAX_TEXT);
             }
 
             int shift;
+
             while (true) {
                 cout << "Enter shift key (1-25): ";
+
                 if (!(cin >> shift)) {
                     clearInput();
                     cout << "Invalid shift. Please enter a number.\n";
                     continue;
                 }
+
                 clearInput();
 
                 if (shift >= 1 && shift <= 25) {
                     break;
                 }
+
                 cout << "Shift must be between 1 and 25.\n";
             }
 
             snprintf(rec.key, sizeof(rec.key), "%d", shift);
+
             caesarCipher(rec.inputText, rec.outputText, shift, encrypt);
 
             if (encrypt) {
                 cout << "\nEncrypted Text: " << rec.outputText << "\n";
-            } else {
+            }
+            else {
                 cout << "\nDecrypted Text: " << rec.outputText << "\n";
             }
 
             addRecord(records, &recordCount, &rec);
         }
+
         else if (choice == 3) {
             CipherRecord rec;
 
             inputLine("Enter title for this record: ", rec.title, 50);
             inputLine("Enter plain text: ", rec.inputText, MAX_TEXT);
             inputLine("Enter keyword (letters only): ", rec.key, 100);
-            strcpy(rec.cipherType, "Vigenere Encrypt");
+
+            strcpy_s(rec.cipherType, sizeof(rec.cipherType),
+                "Vigenere Encrypt");
 
             bool hasLetter = false;
+
             for (int i = 0; rec.key[i] != '\0'; i++) {
                 if (isalpha((unsigned char)rec.key[i])) {
                     hasLetter = true;
@@ -120,34 +137,43 @@ int main() {
             }
 
             vigenereCipher(rec.inputText, rec.outputText, rec.key, true);
+
             cout << "\nEncrypted Text: " << rec.outputText << "\n";
+
             addRecord(records, &recordCount, &rec);
         }
+
         else if (choice == 4) {
             char text[MAX_TEXT];
             int freq[ALPHA_SIZE];
 
             inputLine("Enter text for frequency analysis: ", text, MAX_TEXT);
+
             frequencyAnalysis(text, freq);
 
             int totalLetters = 0;
+
             for (int i = 0; i < ALPHA_SIZE; i++) {
                 totalLetters += freq[i];
             }
 
             if (totalLetters == 0) {
                 cout << "No alphabet letters found in the text.\n";
-            } else {
+            }
+            else {
                 displayFrequency(freq, totalLetters);
                 displayBar(freq);
             }
         }
+
         else if (choice == 5) {
             viewRecords(records, recordCount);
         }
+
         else if (choice == 0) {
             cout << "Exiting program. Goodbye!\n";
         }
+
         else {
             cout << "Invalid choice. Please select a valid option.\n";
         }

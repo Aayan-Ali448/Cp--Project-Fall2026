@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <cstring>
 #include <cctype>
@@ -37,6 +38,7 @@ void caesarCipher(const char* input, char* output, int shift, bool encrypt) {
         inPtr++;
         outPtr++;
     }
+
     *outPtr = '\0';
 }
 
@@ -50,7 +52,7 @@ void vigenereCipher(const char* input, char* output, const char* key, bool encry
     }
 
     if (*keyStart == '\0') {
-        strcpy(output, input);
+        strcpy_s(output, MAX_TEXT, input);
         return;
     }
 
@@ -63,24 +65,29 @@ void vigenereCipher(const char* input, char* output, const char* key, bool encry
 
             if (isupper((unsigned char)*inPtr)) {
                 *outPtr = (char)('A' + mod26((*inPtr - 'A') + shift));
-            } else {
+            }
+            else {
                 *outPtr = (char)('a' + mod26((*inPtr - 'a') + shift));
             }
 
             keyPtr++;
+
             while (*keyPtr != '\0' && !isalpha((unsigned char)*keyPtr)) {
                 keyPtr++;
             }
+
             if (*keyPtr == '\0') {
                 keyPtr = keyStart;
             }
-        } else {
+        }
+        else {
             *outPtr = *inPtr;
         }
 
         inPtr++;
         outPtr++;
     }
+
     *outPtr = '\0';
 }
 
@@ -90,11 +97,14 @@ void frequencyAnalysis(const char* text, int* freqArray) {
     }
 
     const char* ptr = text;
+
     while (*ptr != '\0') {
         int index = alphabetIndex(*ptr);
+
         if (index != -1) {
             *(freqArray + index) = *(freqArray + index) + 1;
         }
+
         ptr++;
     }
 }
@@ -106,11 +116,13 @@ void displayFrequency(const int* freqArray, int totalLetters) {
 
     for (int i = 0; i < ALPHA_SIZE; i++) {
         int count = *(freqArray + i);
+
         if (count > 0) {
             double percent = (count * 100.0) / totalLetters;
+
             cout << left << setw(8) << (char)('A' + i)
-                 << setw(10) << count
-                 << fixed << setprecision(2) << percent << "%\n";
+                << setw(10) << count
+                << fixed << setprecision(2) << percent << "%\n";
         }
     }
 
@@ -122,6 +134,7 @@ void displayBar(const int* freqArray) {
     cout << "\n------------- Frequency Bar Chart -------------\n";
 
     int maxCount = 0;
+
     for (int i = 0; i < ALPHA_SIZE; i++) {
         if (*(freqArray + i) > maxCount) {
             maxCount = *(freqArray + i);
@@ -132,16 +145,20 @@ void displayBar(const int* freqArray) {
 
     for (int i = 0; i < ALPHA_SIZE; i++) {
         int count = *(freqArray + i);
+
         if (count == 0) continue;
 
         cout << (char)('A' + i) << " | ";
+
         int barLen = (count * 40) / maxCount;
 
         for (int b = 0; b < barLen; b++) {
             cout << '#';
         }
+
         cout << " (" << count << ")\n";
     }
+
     cout << "----------------------------------------------\n";
 }
 
@@ -153,6 +170,7 @@ void addRecord(CipherRecord* records, int* count, const CipherRecord* newRecord)
 
     records[*count] = *newRecord;
     (*count)++;
+
     cout << "Record saved in memory. Total records: " << *count << "\n";
 }
 
@@ -163,6 +181,7 @@ void viewRecords(const CipherRecord* records, int count) {
     }
 
     cout << "\n=============== STORED RECORDS ===============\n";
+
     for (int i = 0; i < count; i++) {
         const CipherRecord* r = &records[i];
 

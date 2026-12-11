@@ -34,3 +34,4 @@ void addRecord(CipherRecord* records, int* count, const CipherRecord* newRecord)
 void viewRecords(const CipherRecord* records, int count);
 
 #endif
+#pragma once
