@@ -6,7 +6,33 @@
 #include "cipher_tool.h"
 
 using namespace std;
+void showMenu() {
+    cout << "\n---------------- MENU ----------------\n";
+    cout << "1.  Caesar Cipher - Encrypt\n";
+    cout << "2.  Caesar Cipher - Decrypt\n";
+    cout << "3.  Vigenere Cipher - Encrypt\n";
+    cout << "4.  Frequency Analysis\n";
+    cout << "5.  View Saved Records\n";
+    cout << "0.  Exit\n";
+    cout << "--------------------------------------\n";
+}
 
+void inputLine(const char* prompt, char* buffer, int size) {
+    cout << prompt;
+    cin.getline(buffer, size);
+
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        buffer[0] = '\0';
+        cout << "Input was too long. Please try again next time.\n";
+    }
+}
+
+void clearInput() {
+    cin.clear();
+    cin.ignore(10000, '\n');
+}
 int alphabetIndex(char c) {
     if (c >= 'A' && c <= 'Z') return c - 'A';
     if (c >= 'a' && c <= 'z') return c - 'a';
