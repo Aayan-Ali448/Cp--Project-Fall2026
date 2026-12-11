@@ -22,7 +22,6 @@ void clearInput();
 int alphabetIndex(char c);
 int mod26(int value);
 void caesarCipher(const char* input, char* output, int shift, bool encrypt);
-void vigenereCipher(const char* input, char* output, const char* key, bool encrypt);
 
 // Frequency analysis functions
 void frequencyAnalysis(const char* text, int* freqArray);
