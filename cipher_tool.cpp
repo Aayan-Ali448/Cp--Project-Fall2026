@@ -10,9 +10,8 @@ void showMenu() {
     cout << "\n---------------- MENU ----------------\n";
     cout << "1.  Caesar Cipher - Encrypt\n";
     cout << "2.  Caesar Cipher - Decrypt\n";
-    cout << "3.  Vigenere Cipher - Encrypt\n";
-    cout << "4.  Frequency Analysis\n";
-    cout << "5.  View Saved Records\n";
+    cout << "3.  Frequency Analysis\n";
+    cout << "4.  View Saved Records\n";
     cout << "0.  Exit\n";
     cout << "--------------------------------------\n";
 }
@@ -68,54 +67,7 @@ void caesarCipher(const char* input, char* output, int shift, bool encrypt) {
     *outPtr = '\0';
 }
 
-void vigenereCipher(const char* input, char* output, const char* key, bool encrypt) {
-    const char* inPtr = input;
-    char* outPtr = output;
-    const char* keyStart = key;
 
-    while (*keyStart != '\0' && !isalpha((unsigned char)*keyStart)) {
-        keyStart++;
-    }
-
-    if (*keyStart == '\0') {
-        strcpy_s(output, MAX_TEXT, input);
-        return;
-    }
-
-    const char* keyPtr = keyStart;
-
-    while (*inPtr != '\0') {
-        if (isalpha((unsigned char)*inPtr)) {
-            int keyIndex = alphabetIndex(*keyPtr);
-            int shift = encrypt ? keyIndex : -keyIndex;
-
-            if (isupper((unsigned char)*inPtr)) {
-                *outPtr = (char)('A' + mod26((*inPtr - 'A') + shift));
-            }
-            else {
-                *outPtr = (char)('a' + mod26((*inPtr - 'a') + shift));
-            }
-
-            keyPtr++;
-
-            while (*keyPtr != '\0' && !isalpha((unsigned char)*keyPtr)) {
-                keyPtr++;
-            }
-
-            if (*keyPtr == '\0') {
-                keyPtr = keyStart;
-            }
-        }
-        else {
-            *outPtr = *inPtr;
-        }
-
-        inPtr++;
-        outPtr++;
-    }
-
-    *outPtr = '\0';
-}
 
 void frequencyAnalysis(const char* text, int* freqArray) {
     for (int i = 0; i < ALPHA_SIZE; i++) {
